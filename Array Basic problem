@@ -1,0 +1,23 @@
+2 . Two sum
+
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+          unordered_map<int, int> mp; // value -> index
+
+        for(int i = 0; i < nums.size(); i++) {
+
+            int remain = target - nums[i];
+
+            // If remain is already present, we found our answer
+            if(mp.find(remain) != mp.end()) {
+                return { mp[remain], i };
+            }
+
+            // Store current number with index
+            mp[nums[i]] = i;
+        }
+
+        return {};
+    }
+};
